@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ختم الغسق · الفصل الأول: الكتاب الذي بلا اسم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap');
+:root{
+  --ash:#0e1013; --ash2:#161a1f; --stone:#232830; --line:#3a4048;
+  --ink:#e9e4d8; --muted:#9a9b93; --gold:#d8ab55; --gold2:#f0d79a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:radial-gradient(120% 80% at 50% 0%, #1c2128 0%, var(--ash) 55%, #08090b 100%);
+  color:var(--ink);
+  font-family:'Noto Naskh Arabic','Segoe UI',serif;
+  font-size:19px; line-height:1.75;
+  overflow:hidden;
+}
+#app{position:relative;width:100%;height:100%;max-width:620px;margin:0 auto;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+.screen.on{display:flex}
+.kicker{font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--gold);opacity:.85;margin:0 0 6px}
+h1{font-size:31px;line-height:1.35;margin:0 0 10px;font-weight:700}
+.sub{color:var(--muted);font-size:15px;margin:0 0 26px;font-family:'Noto Kufi Arabic',sans-serif}
+.fine{color:#6e716b;font-size:13px;margin-top:auto;text-align:center}
+.btn{
+  font-family:'Noto Kufi Arabic',sans-serif;font-size:16px;font-weight:600;
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+  border-radius:12px;padding:13px 18px;cursor:pointer;transition:.18s;width:100%;
+}
+.btn:active{transform:scale(.985)}
+.btn.gold{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 1px rgba(216,171,85,.12) inset,0 0 22px rgba(216,171,85,.10)}
+.btn.ghost{color:var(--muted);border-color:#2a2f36}
+.title-wrap{margin-top:auto;margin-bottom:auto}
+.sound{position:fixed;top:10px;left:10px;z-index:20;background:rgba(12,14,17,.6);border:1px solid #2b3138;color:var(--muted);
+  width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+
+/* ---------- street ---------- */
+.hint{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;color:var(--muted);margin:0 0 4px}
+.city{position:relative;flex:1;min-height:230px;margin:6px -18px 0;overflow:hidden}
+.skyline{position:absolute;inset:auto 0 96px 0;height:150px}
+.tower{position:absolute;bottom:0;background:linear-gradient(180deg,#2b313a,#1a1e24);border:1px solid #2f353d;border-bottom:none;border-radius:3px 3px 0 0}
+.tower:after{content:"";position:absolute;inset:8px 8px auto 8px;height:2px;background:#4a5058;opacity:.5}
+.ground{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,#1d2126,#14171b)}
+.fog{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 30%,rgba(200,205,215,.05),transparent 70%);pointer-events:none}
+.hot{
+  position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:none;border:none;color:var(--ink);cursor:pointer;font-family:inherit;padding:0;
+}
+.hot .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);opacity:.75;box-shadow:0 0 0 5px rgba(216,171,85,.10);animation:pulse 2.4s infinite}
+.hot .lbl{font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;color:var(--gold2);background:rgba(10,12,14,.72);padding:2px 7px;border-radius:20px;border:1px solid rgba(216,171,85,.25)}
+.hot.done .dot{background:#5c6169;box-shadow:none;animation:none}
+.hot.done .lbl{color:var(--muted);border-color:#2e333a}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.log{min-height:118px;max-height:34vh;overflow-y:auto;border-top:1px solid #242a31;padding-top:10px;margin-top:6px;font-size:17.5px;line-height:1.65}
+.log .who{font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;color:var(--gold);letter-spacing:.05em;display:block;margin-bottom:2px}
+.log p{margin:0 0 8px;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.foot{display:flex;gap:10px;margin-top:8px}
+
+/* ---------- record ---------- */
+.record{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}
+.goldline{font-size:23px;line-height:1.6;color:var(--gold2);text-shadow:0 0 18px rgba(216,171,85,.35);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.86}50%{opacity:1}}
+.q{font-family:'Noto Kufi Arabic',sans-serif;font-size:14px;color:var(--muted);margin:0}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.opt{text-align:right;border:1px solid #2f353d;background:#12161a;border-radius:12px;padding:13px 15px;color:var(--ink);font-family:'Noto Kufi Arabic',sans-serif;font-size:15px;cursor:pointer;transition:.15s}
+.opt:active{background:#1a1f25}
+.opt small{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-weight:400}
+.opt:disabled{opacity:.35}
+.mcard{text-align:right;border:1px solid #2f353d;background:linear-gradient(180deg,#14181d,#101317);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+.mcard:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--gold);opacity:.25}
+.mcard:active{border-color:var(--gold);opacity:.9}
+.mcard b{display:block;font-weight:700;font-size:17px;margin-bottom:3px}
+.mcard span{color:var(--muted);font-size:13.5px;font-family:'Noto Kufi Arabic',sans-serif;line-height:1.5}
+.warn{color:#c9a26a;font-size:14px;font-family:'Noto Kufi Arabic',sans-serif;text-align:center;margin:2px 0 0}
+
+/* ---------- confirm / pay ---------- */
+.paywrap{position:relative;display:inline-block;padding:6px 0}
+.paywrap .thread{position:absolute;left:0;right:0;bottom:-2px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:right;transform:scaleX(0)}
+.paying .paywrap .thread{animation:pull .75s ease forwards}
+@keyframes pull{0%{transform:scaleX(0);opacity:.9}55%{transform:scaleX(1);opacity:1}72%{transform:scaleX(1) scaleY(3);opacity:.5}100%{transform:scaleX(0);opacity:0}}
+.paying #confirm-label{animation:unweave .8s ease forwards}
+@keyframes unweave{0%{opacity:1;letter-spacing:0}60%{opacity:.55;letter-spacing:.02em}100%{opacity:0;letter-spacing:.22em;filter:blur(1px)}}
+
+/* ---------- write ---------- */
+.base{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.slots{display:flex;gap:10px;position:relative}
+.slot{
+  width:52px;height:62px;border-radius:10px;border:1px solid #343a42;
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  background:#12161a;color:var(--gold2);transition:border-color .3s, box-shadow .3s;
+}
+.slot.full{border-color:var(--gold);box-shadow:0 0 16px rgba(216,171,85,.18) inset}
+.slot.land{animation:land .55s ease}
+@keyframes land{0%{transform:scale(1.18);box-shadow:0 0 26px rgba(240,215,154,.55)}100%{transform:scale(1)}}
+.slot.shake{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.nameline{height:1px;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);transition:width .8s ease}
+.nameline.on{width:100%}
+.tray{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:340px}
+.key{
+  width:56px;height:56px;border-radius:12px;border:1px solid #363c44;background:#171c22;
+  color:var(--ink);font-size:26px;font-family:inherit;cursor:pointer;transition:.15s;
+}
+.key:active{background:#232a31}
+.key.hintme{border-color:var(--gold);color:var(--gold2);animation:pulse 1.2s infinite}
+.key.used{opacity:.22;pointer-events:none}
+.fly{position:fixed;z-index:40;font-size:30px;color:var(--gold2);pointer-events:none;text-shadow:0 0 14px rgba(216,171,85,.6);transition:transform .34s cubic-bezier(.2,.7,.2,1), opacity .34s}
+
+/* ---------- after / end ---------- */
+.story{flex:1;overflow-y:auto;padding-left:2px}
+.story p{margin:0 0 13px;animation:fade .6s ease both}
+.story .whisper{color:var(--gold2);font-style:italic}
+.card{border:1px solid #2f353d;border-radius:16px;padding:16px;background:linear-gradient(180deg,#14181d,#0f1216)}
+.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #262c33;font-size:15px}
+.row:last-child{border-bottom:none}
+.row span:first-child{color:var(--muted);font-family:'Noto Kufi Arabic',sans-serif;font-size:12.5px;white-space:nowrap}
+.row span:last-child{text-align:left;font-weight:700}
+.hook{margin:16px 0 0;color:var(--gold2);font-size:17px;text-align:center}
+.credit{text-align:center;color:#5f625c;font-size:12px;margin-top:10px;font-family:'Noto Kufi Arabic',sans-serif}
+.tiny{font-family:'Noto Kufi Arabic',sans-serif;font-size:11.5px;color:#5f625c}
+#autores{position:fixed;bottom:0;left:0;right:0;font-size:10px;color:#3f4;white-space:pre-wrap;font-family:monospace;pointer-events:none;opacity:.9;background:#000a}
+</style>
+</head>
+<body>
+<button class="sound" id="btn-sound" aria-label="الصوت">♪</button>
+<div id="app">
+
+  <!-- 1 · title -->
+  <section class="screen on" id="s-title">
+    <div class="title-wrap">
+      <p class="kicker">ختم الغسق · الفصل الأول</p>
+      <h1>الكتاب الذي بلا اسم</h1>
+      <p class="sub">عيّنة قصيرة قابلة للعب · ٢–٣ دقائق</p>
+      <button class="btn gold" id="btn-start">ابدأ</button>
+    </div>
+    <p class="fine">من رواية «ختم الغسق» · تأليف: جمال أيمن</p>
+  </section>
+
+  <!-- 2 · street -->
+  <section class="screen" id="s-street">
+    <p class="hint">المدينة كلها نسيت أسماءها. اسأل من في الشارع.</p>
+    <div class="city">
+      <div class="skyline" id="skyline"></div>
+      <div class="ground"></div>
+      <div class="fog"></div>
+      <button class="hot" id="h-man" style="right:12%;bottom:44%"><span class="dot"></span><span class="lbl">الرجل اللطيف</span></button>
+      <button class="hot" id="h-girl" style="left:10%;bottom:26%"><span class="dot"></span><span class="lbl">الطفلة</span></button>
+      <button class="hot" id="h-statue" style="right:16%;bottom:9%"><span class="dot"></span><span class="lbl">التمثال</span></button>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="foot"><button class="btn gold" id="btn-record" style="display:none">ظهر السِّجِلّ</button></div>
+  </section>
+
+  <!-- 3 · record: count -->
+  <section class="screen" id="s-count">
+    <div class="record">
+      <p class="goldline">«مَن يقرأ هذه الصفحة، فقد قبِل أن يتذكّر.»</p>
+      <p class="q">كم اسمًا أستطيع أن أُعيد؟</p>
+      <div class="opts" id="count-opts">
+        <button class="opt" data-v="one">واحدًا فقط<small>أقلّ ما يمكن. ثم نرى.</small></button>
+        <button class="opt" data-v="all">ما شئتَ<small>كل الأسماء. ولا أحد يعطي «ما شئتَ» مجانًا.</small></button>
+        <button class="opt" data-v="none" id="opt-none">ولا اسم<small>أغلق الكتاب وامشِ.</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · record: price -->
+  <section class="screen" id="s-price">
+    <div class="record" style="gap:12px">
+      <p class="goldline" style="font-size:20px">«وما الثمن؟»</p>
+      <p class="q">الثمن منك لا من المدينة. اختر ذكرى تدفعها.</p>
+      <div class="opts" id="price-opts"></div>
+      <p class="warn">الثمن يُدفع من جسدك، لا من جملة.</p>
+    </div>
+  </section>
+
+  <!-- 5 · confirm -->
+  <section class="screen" id="s-confirm">
+    <div class="record" id="confirm-wrap">
+      <p class="q">الثمن الذي ستدفعه</p>
+      <div class="paywrap"><p class="goldline" id="confirm-label" style="font-size:22px"></p><span class="thread"></span></div>
+      <p class="q" id="confirm-why"></p>
+      <div class="opts">
+        <button class="btn gold" id="btn-confirm">ادفع</button>
+        <button class="btn ghost" id="btn-cancel">تراجع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · write -->
+  <section class="screen" id="s-write">
+    <p class="hint">قاعدة التمثال فارغة. اكتب الاسم حرفًا حرفًا، بخطّ جدّه.</p>
+    <div class="base">
+      <div class="slots" id="slots"></div>
+      <div class="nameline" id="nameline"></div>
+      <div class="tray" id="tray"></div>
+      <p class="tiny" id="write-note">الاسم لا يُكتب مرتين.</p>
+    </div>
+  </section>
+
+  <!-- 7 · after -->
+  <section class="screen" id="s-after">
+    <div class="story" id="after-story"></div>
+    <div class="foot"><button class="btn gold" id="btn-to-tell">أكمل</button></div>
+  </section>
+
+  <!-- 8 · tell -->
+  <section class="screen" id="s-tell">
+    <div class="record">
+      <p class="goldline" style="font-size:20px">«لا تُخبر الكتاب بكل ما تتذكّر يا بنيّ. إنه… أكثر لطفًا مما ينبغي.»</p>
+      <p class="q">الكتاب سأل: «وأنت؟ ما تذكّرت؟»</p>
+      <div class="opts">
+        <button class="btn" id="btn-tell">تقول كل شيء</button>
+        <button class="btn ghost" id="btn-hide">تسكت</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · end -->
+  <section class="screen" id="s-end">
+    <p class="kicker">نهاية الشريحة · يومه الأول</p>
+    <div class="card" id="end-card"></div>
+    <p class="hook">من الذي أعطى ليث اسمَ الرجل قبل أن يسأل؟</p>
+    <div class="foot" style="margin-top:auto;flex-direction:column">
+      <button class="btn gold" id="btn-again">أعد من البداية</button>
+      <button class="btn ghost" id="btn-read">اقرأ الفصل كاملًا</button>
+      <p class="credit">© جمال أيمن ٢٠٢٦ · عيّنة تقييم</p>
+    </div>
+  </section>
+
+</div>
+<pre id="autores"></pre>
+<script>
+/* ختم الغسق — الفصل الأول: قواعد الشريحة (logic only, no DOM) */
+(function (root) {
+  'use strict';
+
+  var NAME = ['ب', 'ر', 'د', 'ي', 'س']; // بَرْدِيس
+  var TRAY = ['ر', 'س', 'ن', 'ب', 'م', 'د', 'ي'];
+
+  var HOTSPOTS = [
+    { id: 'man', label: 'الرجل اللطيف', line: '«هل تحتاج شيئًا؟» … سألتَه عن اسمه، فحرّك شفتيه، وعيناه تبحثان في الهواء عن شيءٍ سقط منه. ثم عاد السلام إلى وجهه.' },
+    { id: 'girl', label: 'الطفلة', line: '«ما اسمكِ يا صغيرة؟» فكّرت طويلًا، ثم قالت بصوتٍ عادي: «لا أعرف… لكن لا بأس. أمي تقول إن هذا أفضل.»' },
+    { id: 'statue', label: 'التمثال', line: 'تمثالٌ لرجلٍ في ثياب قائد، رافعٌ سيفه. وقاعدة التمثال، حيث يجب أن يكون الاسم، فارغة.' }
+  ];
+
+  var MEMORIES = [
+    { id: 'tea', label: 'رائحة الشاي بالنعناع على سطح بيتهم', why: 'الصينية، والمذياع الصغير، ويد أمّه تمسح طرفها.', after: 'كان في يده كوب شاي بالنعناع، ثم لم يبقَ من المشهد كله إلا الصينية، ومذياعٌ صامت. ولم يعد يعرف لماذا كان يبكي.' },
+    { id: 'hand', label: 'خط جدّه على لافتات الغورية', why: 'اليد التي قالت له: «الحرف إذا كُتب بصدقٍ صار يسمع».', after: 'تذكّر خطّ جدّه ساعةً واحدة، ثم صار يرى الخط ولا يرى صاحبه. وبقيت الوصيّة بلا صوتٍ يقولها.' },
+    { id: 'laugh', label: 'ضحكة سلوى', why: '«رتّب الحزن يا ليث، لا تجلس فيه».', after: 'سمع ضحكة سلوى مرة، ثم بقي الصوت بلا وجه، وبقيت الجملة بلا أخت. وصار يتذكّر أنه كان له شيءٌ اسمه البيت.' },
+    { id: 'mother', label: 'اسم أمّه حين تناديه', why: 'الصوت الذي ناداه من الشرفة في عصرٍ بعيد.', after: 'سمع اسمَه في رأسه مرة، ثم لم يجد ما يناديه به. صار يعرف أن له أمًّا، ولا يعرف كيف يطلبها.' }
+  ];
+
+  function initialState() {
+    return {
+      phase: 'title',
+      found: { man: false, girl: false, statue: false },
+      count: null,
+      refused: false,
+      pending: null,
+      memory: null,
+      typed: [],
+      wrong: 0,
+      told: null
+    };
+  }
+
+  function allFound(s) { return s.found.man && s.found.girl && s.found.statue; }
+  function memoryOf(id) { for (var i = 0; i < MEMORIES.length; i++) if (MEMORIES[i].id === id) return MEMORIES[i]; return null; }
+  function nextLetter(s) { return NAME[s.typed.length]; }
+
+  function reduce(state, action) {
+    var s = Object.assign({}, state);
+    var fx = [];
+    switch (action.type) {
+      case 'start':
+        if (s.phase === 'title') { s.phase = 'street'; fx.push({ kind: 'scene', id: 'street' }); }
+        break;
+
+      case 'hotspot':
+        if (s.phase !== 'street') break;
+        var h = null;
+        for (var i = 0; i < HOTSPOTS.length; i++) if (HOTSPOTS[i].id === action.id) h = HOTSPOTS[i];
+        if (!h) break;
+        s.found = Object.assign({}, s.found, {}); s.found[h.id] = true;
+        fx.push({ kind: 'line', text: h.line, who: h.label });
+        if (allFound(s)) { s.phase = 'reveal'; fx.push({ kind: 'record' }); }
+        break;
+
+      case 'open-record':
+        if (s.phase === 'reveal') { s.phase = 'count'; fx.push({ kind: 'record-open' }); }
+        break;
+
+      case 'count':
+        if (s.phase !== 'count') break;
+        if (action.value === 'none') {
+          s.refused = true;
+          fx.push({ kind: 'line', text: '«إذًا لماذا فتحتَ الكتاب؟»، ولم يكن في السؤال رحمة.', who: 'السِّجِلّ' });
+          break;
+        }
+        s.count = action.value;
+        s.phase = 'price';
+        fx.push({ kind: 'line', text: action.value === 'all' ? '«ما شئتَ»، ولا أحد يعطي «ما شئتَ» مجانًا.' : '«واحدًا. ثم نرى.»', who: 'السِّجِلّ' });
+        break;
+
+      case 'memory':
+        if (s.phase !== 'price') break;
+        if (!memoryOf(action.id)) break;
+        s.pending = action.id;
+        s.phase = 'confirm';
+        fx.push({ kind: 'confirm' });
+        break;
+
+      case 'cancel':
+        if (s.phase !== 'confirm') break;
+        s.pending = null; s.phase = 'price';
+        fx.push({ kind: 'back' });
+        break;
+
+      case 'confirm':
+        if (s.phase !== 'confirm' || !s.pending) break;
+        s.memory = s.pending; s.pending = null; s.phase = 'write';
+        fx.push({ kind: 'paid', id: s.memory });
+        break;
+
+      case 'letter':
+        if (s.phase !== 'write') break;
+        if (action.ch === nextLetter(s)) {
+          s.typed = s.typed.concat([action.ch]);
+          fx.push({ kind: 'glyph', ch: action.ch, index: s.typed.length - 1 });
+          if (s.typed.length === NAME.length) {
+            s.phase = 'after';
+            fx.push({ kind: 'written', name: NAME.join('') });
+          }
+        } else {
+          s.wrong = s.wrong + 1;
+          fx.push({ kind: 'shake' });
+          if (s.wrong === 3) fx.push({ kind: 'hint', ch: nextLetter(s) });
+        }
+        break;
+
+      case 'tell':
+        if (s.phase !== 'tell') break;
+        s.told = action.value === true;
+        s.phase = 'end';
+        fx.push({ kind: 'end' });
+        break;
+
+      case 'restart':
+        return { state: initialState(), effects: [{ kind: 'scene', id: 'title' }] };
+    }
+    return { state: s, effects: fx };
+  }
+
+  // يُدعى بعد نبضة «بعد» ثم يُفتح السؤال الأخير
+  function toTell(state) {
+    var s = Object.assign({}, state);
+    if (s.phase !== 'after') return { state: s, effects: [] };
+    s.phase = 'tell';
+    return { state: s, effects: [{ kind: 'tell' }] };
+  }
+
+  function summary(state) {
+    var m = memoryOf(state.memory);
+    return {
+      name: 'بَرْدِيس',
+      price: m ? m.label : '—',
+      priceAfter: m ? m.after : '',
+      told: state.told === null ? null : (state.told ? 'أخبر الكتاب' : 'سكت'),
+      wrong: state.wrong,
+      hook: 'من الذي أعطى ليث اسمَ الرجل قبل أن يسأل؟'
+    };
+  }
+
+  var API = { NAME: NAME, TRAY: TRAY, HOTSPOTS: HOTSPOTS, MEMORIES: MEMORIES, initialState: initialState, reduce: reduce, toTell: toTell, summary: summary, allFound: allFound };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  root.DSRules = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+  var R = window.DSRules;
+  var S = R.initialState();
+  var params = new URLSearchParams(location.search);
+  var $ = function(id){ return document.getElementById(id); };
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  var screens = ['title','street','count','price','confirm','write','after','tell','end'];
+  var screenOf = { title:'s-title', street:'s-street', reveal:'s-street', count:'s-count', price:'s-price', confirm:'s-confirm', write:'s-write', after:'s-after', tell:'s-tell', end:'s-end' };
+
+  /* ---------- sound: generated, no assets ---------- */
+  var AC = null, soundOn = true;
+  try { soundOn = localStorage.getItem('dusk-sound') !== 'off'; } catch(e){}
+  function ac(){
+    if (!soundOn) return null;
+    try {
+      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      return AC;
+    } catch(e){ return null; }
+  }
+  function tone(freq, dur, type, gain, slideTo){
+    var c = ac(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime + dur);
+    g.gain.value = 0;
+    g.gain.linearRampToValueAtTime(gain || 0.12, c.currentTime + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0008, c.currentTime + dur);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + dur + 0.02);
+  }
+  function noiseSnap(){
+    var c = ac(); if (!c) return;
+    var len = Math.floor(c.sampleRate * 0.35), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (var i=0;i<len;i++){ d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 2.4); }
+    var src = c.createBufferSource(); src.buffer = buf;
+    var f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.9;
+    var g = c.createGain(); g.gain.value = 0.16;
+    src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+  }
+  function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
+  var sfx = {
+    letter: function(){ tone(660, 0.16, 'sine', 0.10, 880); buzz(10); },
+    wrong:  function(){ tone(150, 0.14, 'square', 0.07); buzz([18,40,18]); },
+    name:   function(){ tone(220, 1.1, 'sine', 0.10); tone(330, 1.0, 'sine', 0.07); tone(440, 0.9, 'triangle', 0.05); buzz(60); },
+    pay:    function(){ noiseSnap(); tone(120, 0.5, 'sine', 0.08, 70); buzz(90); },
+    record: function(){ tone(880, 0.5, 'sine', 0.05, 1320); }
+  };
+  $('btn-sound').textContent = soundOn ? '♪' : '×';
+  $('btn-sound').onclick = function(){
+    soundOn = !soundOn;
+    try { localStorage.setItem('dusk-sound', soundOn ? 'on' : 'off'); } catch(e){}
+    $('btn-sound').textContent = soundOn ? '♪' : '×';
+    if (soundOn) tone(660, 0.12, 'sine', 0.08);
+  };
+
+  // skyline
+  (function(){
+    var host = $('skyline'), widths = [14,10,18,9,13,11,16,12,15], x = 0;
+    widths.forEach(function(w,i){
+      var d = document.createElement('div');
+      d.className='tower'; d.style.width = w+'%'; d.style.right = x+'%';
+      d.style.height = (45 + ((i*37)%70)) + 'px';
+      host.appendChild(d); x += w + 1.2;
+    });
+  })();
+
+  function render(){
+    screens.forEach(function(p){ var el = $(screenOf[p]); if (el) el.classList.remove('on'); });
+    $(screenOf[S.phase] || 's-title').classList.add('on');
+    if (S.phase === 'street' || S.phase === 'reveal'){
+      ['man','girl','statue'].forEach(function(id){ if (S.found[id]) $('h-'+id).classList.add('done'); });
+      $('btn-record').style.display = S.phase === 'reveal' ? 'block' : 'none';
+    }
+    if (S.phase === 'price') buildPrice();
+    if (S.phase === 'confirm') buildConfirm();
+    if (S.phase === 'write') buildWrite();
+    if (S.phase === 'after') buildAfter();
+    if (S.phase === 'end') buildEnd();
+  }
+
+  function log(who, text){
+    var p = document.createElement('p');
+    if (who){ var w = document.createElement('span'); w.className='who'; w.textContent = who; p.appendChild(w); }
+    p.appendChild(document.createTextNode(text));
+    $('log').appendChild(p);
+    $('log').scrollTop = $('log').scrollHeight;
+  }
+
+  function dispatch(action){
+    var r = R.reduce(S, action);
+    S = r.state;
+    r.effects.forEach(function(fx){ if (fx.kind === 'line') log(fx.who, fx.text); });
+    render();
+  }
+
+  function buildPrice(){
+    var host = $('price-opts'); if (host.dataset.built) return; host.dataset.built = '1';
+    R.MEMORIES.forEach(function(m){
+      var b = document.createElement('button');
+      b.className = 'mcard'; b.dataset.mem = m.id;
+      b.innerHTML = '<b></b><span></span>';
+      b.querySelector('b').textContent = m.label;
+      b.querySelector('span').textContent = m.why;
+      b.onclick = function(){ dispatch({type:'memory', id:m.id}); };
+      host.appendChild(b);
+    });
+  }
+
+  function buildConfirm(){
+    var m = null;
+    R.MEMORIES.forEach(function(x){ if (x.id === S.pending) m = x; });
+    $('confirm-label').textContent = m ? m.label : '';
+    $('confirm-why').textContent = m ? m.why : '';
+    $('confirm-wrap').classList.remove('paying');
+  }
+
+  function buildWrite(){
+    var slots = $('slots'), tray = $('tray');
+    if (slots.dataset.built) { refreshSlots(); return; }
+    slots.dataset.built = '1';
+    for (var i=0;i<R.NAME.length;i++){ var d=document.createElement('div'); d.className='slot'; d.dataset.i=i; slots.appendChild(d); }
+    R.TRAY.forEach(function(ch){
+      var b=document.createElement('button'); b.className='key'; b.dataset.ch=ch; b.textContent=ch;
+      b.onclick=function(){ tap(ch, b); };
+      tray.appendChild(b);
+    });
+    refreshSlots();
+  }
+  function refreshSlots(){
+    var slots = $('slots').children;
+    for (var i=0;i<slots.length;i++){
+      slots[i].textContent = S.typed[i] || '';
+      slots[i].classList.toggle('full', !!S.typed[i]);
+    }
+  }
+  function fly(fromEl, ch, toEl){
+    try {
+      var a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+      var el = document.createElement('span');
+      el.className = 'fly'; el.textContent = ch;
+      el.style.left = a.left + a.width/2 - 12 + 'px';
+      el.style.top  = a.top + a.height/2 - 22 + 'px';
+      document.body.appendChild(el);
+      requestAnimationFrame(function(){
+        el.style.transform = 'translate(' + (b.left + b.width/2 - a.left - a.width/2) + 'px,' + (b.top + b.height/2 - a.top - a.height/2) + 'px) scale(.85)';
+        el.style.opacity = '.2';
+      });
+      setTimeout(function(){ el.remove(); }, 380);
+    } catch(e){}
+  }
+  function tap(ch, keyEl){
+    var before = S.typed.length;
+    var r = R.reduce(S, {type:'letter', ch:ch});
+    S = r.state;
+    var slots = $('slots').children;
+    var hadGlyph = r.effects.some(function(fx){ return fx.kind === 'glyph'; });
+    if (hadGlyph && keyEl && slots[before]){
+      fly(keyEl, ch, slots[before]);
+      keyEl.classList.add('used');
+    }
+    r.effects.forEach(function(fx){
+      if (fx.kind === 'shake'){
+        sfx.wrong();
+        var i = Math.min(S.typed.length, slots.length-1);
+        slots[i].classList.add('shake');
+        setTimeout(function(){ slots[i].classList.remove('shake'); }, 340);
+        $('write-note').textContent = 'الاسم لا يُكتب مرتين. (' + ar(S.wrong) + ')';
+      }
+      if (fx.kind === 'hint'){
+        $('write-note').textContent = 'جرّب: ' + fx.ch;
+        var keys = $('tray').children;
+        for (var k=0;k<keys.length;k++) keys[k].classList.toggle('hintme', keys[k].dataset.ch === fx.ch);
+      }
+      if (fx.kind === 'glyph'){
+        sfx.letter();
+        var s2 = slots[fx.index];
+        setTimeout(function(){ if (s2){ s2.classList.add('land'); setTimeout(function(){ s2.classList.remove('land'); }, 600); } }, 330);
+        var ks = $('tray').children;
+        for (var k3=0;k3<ks.length;k3++) ks[k3].classList.remove('hintme');
+      }
+      if (fx.kind === 'written'){
+        $('nameline').classList.add('on');
+        sfx.name();
+        setTimeout(function(){ render(); }, 900);
+      }
+    });
+    setTimeout(refreshSlots, 320);
+    if (S.phase === 'after' && !r.effects.some(function(f){return f.kind==='written';})) render();
+  }
+
+  function buildAfter(){
+    var host = $('after-story');
+    if (host.dataset.built) return; host.dataset.built='1';
+    var m = R.summary(S);
+    var lines = [
+      ['في آخر الشارع، توقّف الرجل اللطيف. أدار رأسه ببطء، ونظر إلى ليث. وكانت في عينيه دموع.'],
+      ['«لماذا؟» قال، وصوته مبحوح، بنظرة اتهام: «لماذا أعدتني؟ كنتُ مرتاحًا.» وجلس على الرصيف، وغطّى وجهه بكفّيه، وبكى كما يبكي طفلٌ أُيقظ في منتصف حلمٍ جميل.'],
+      ['وأحسّ ليث بشيءٍ ينسلّ منه، رقيقًا كخيطٍ يُسحب من نسيج. ' + m.priceAfter],
+      ['ثم مال الرجل، وهمس بصوتٍ لا تسمعه إلا الأذن التي ينتظرها: «هو يعرف أنني عدت. وسيعرف بقيّة الأسماء قبل أن تكتبها.»', 'whisper']
+    ];
+    lines.forEach(function(l){
+      var p = document.createElement('p');
+      p.textContent = l[0];
+      if (l[1]) p.className = l[1];
+      host.appendChild(p);
+    });
+  }
+
+  function buildEnd(){
+    var s = R.summary(S), host = $('end-card');
+    var rows = [
+      ['الاسم الذي رجّعته', s.name],
+      ['الثمن', s.price],
+      ['آخر قرار', s.told === null ? '—' : s.told],
+      ['أخطاء الكتابة', ar(s.wrong)]
+    ];
+    host.innerHTML = '';
+    rows.forEach(function(r){
+      var d = document.createElement('div'); d.className='row';
+      var a = document.createElement('span'); a.textContent = r[0];
+      var b = document.createElement('span'); b.textContent = r[1];
+      d.appendChild(a); d.appendChild(b); host.appendChild(d);
+    });
+    var p = document.createElement('p'); p.className='tiny'; p.style.margin='10px 0 0';
+    p.textContent = S.told ? 'أخبرتَ الكتاب بكل شيء. وكتب الجملة كما هي: «الآن أعرف أين أضع يدي.»' : 'سكتّ. والكتاب لم يسأل مرة ثانية.';
+    host.appendChild(p);
+    try { localStorage.setItem('dusk-slice-run', JSON.stringify({ price:s.price, told:S.told, wrong:s.wrong, at:new Date().toISOString() })); } catch(e){}
+  }
+
+  // wiring
+  $('btn-start').onclick = function(){ dispatch({type:'start'}); };
+  ['man','girl','statue'].forEach(function(id){
+    $('h-'+id).onclick = function(){ dispatch({type:'hotspot', id:id}); };
+  });
+  $('btn-record').onclick = function(){ sfx.record(); dispatch({type:'open-record'}); };
+  $('count-opts').onclick = function(e){
+    var b = e.target.closest('.opt'); if (!b) return;
+    dispatch({type:'count', value:b.dataset.v});
+    if (b.dataset.v === 'none'){
+      setTimeout(function(){
+        $('opt-none').disabled = true;
+        $('opt-none').querySelector('small').textContent = 'سألتَ مرة، ولم يقبل السؤال أن يُسأل مرتين.';
+      }, 60);
+    }
+  };
+  $('btn-confirm').onclick = function(){
+    if ($('confirm-wrap').classList.contains('paying')) return;
+    $('confirm-wrap').classList.add('paying');
+    sfx.pay();
+    setTimeout(function(){ dispatch({type:'confirm'}); }, 760);
+  };
+  $('btn-cancel').onclick = function(){ dispatch({type:'cancel'}); };
+  $('btn-to-tell').onclick = function(){ var r = R.toTell(S); S = r.state; render(); };
+  $('btn-tell').onclick = function(){ dispatch({type:'tell', value:true}); };
+  $('btn-hide').onclick = function(){ dispatch({type:'tell', value:false}); };
+  $('btn-again').onclick = function(){ location.href = location.pathname; };
+  $('btn-read').onclick = function(){ window.open('https://gamal215.github.io/qaree/','_blank'); };
+
+  render();
+
+  // ---- debug / QA hooks ----
+  var jump = params.get('phase');
+  if (jump){
+    var pre = { street:[], count:['man','girl','statue'], write:['man','girl','statue'] }[jump];
+    if (jump !== 'title'){
+      S.phase='street';
+      (pre||[]).forEach(function(id){ S.found[id]=true; });
+      if (jump === 'count') S.phase='count';
+      if (jump === 'price'){ S.phase='price'; S.count='one'; }
+      if (jump === 'write'){ S.phase='write'; S.count='one'; S.memory='hand'; S.typed=R.NAME.slice(0,2); }
+      if (jump === 'after'){ S.phase='after'; S.count='one'; S.memory='hand'; S.typed=R.NAME.slice(); }
+      if (jump === 'end'){ S.phase='end'; S.count='all'; S.memory='laugh'; S.told=true; S.typed=R.NAME.slice(); }
+    }
+    render();
+    if (jump === 'street'){
+      setTimeout(function(){ ['man','girl','statue'].forEach(function(id){ $('h-'+id).click(); }); }, 150);
+    }
+  }
+
+  if (params.get('auto')){
+    var steps = [
+      function(){ $('btn-start').click(); },
+      function(){ $('h-man').click(); },
+      function(){ $('h-girl').click(); },
+      function(){ $('h-statue').click(); },
+      function(){ $('btn-record').click(); },
+      function(){ document.querySelector('#count-opts .opt[data-v="all"]').click(); },
+      function(){ document.querySelector('#price-opts .mcard[data-mem="hand"]').click(); },
+      function(){ $('btn-confirm').click(); },
+      function(){ R.NAME.forEach(function(ch){ document.querySelector('#tray .key[data-ch="'+ch+'"]').click(); }); },
+      function(){ $('btn-to-tell').click(); },
+      function(){ $('btn-tell').click(); }
+    ];
+    var i = 0;
+    var tick = function(){
+      if (i < steps.length){ try { steps[i](); } catch(e){ $('autores').textContent = 'AUTO_ERROR ' + e.message; return; } i++; setTimeout(tick, 950); }
+      else {
+        var res = { phase:S.phase, typed:S.typed.join(''), price:R.summary(S).price, told:S.told, wrong:S.wrong, screens:document.querySelector('.screen.on').id };
+        $('autores').textContent = 'AUTO ' + JSON.stringify(res);
+        document.title = 'AUTO ' + res.phase + ' ' + res.screens;
+      }
+    };
+    setTimeout(tick, 250);
+  }
+})();
+</script>
+</body>
+</html>
